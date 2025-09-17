@@ -1,0 +1,20 @@
+{% extends 'base/principal.html' %}
+{% block content %}
+<div class="barra-superior">
+    <h1>Crear cuenta</h1>
+</div>
+<div class="cuerpo-tarjeta">
+    <form method="POST">
+        {% csrf_token %}
+        <label style="color:white">{{form.username.label}}</label>
+        {{form.username}}
+        <label style="color:white">{{form.password1.label}}</label>
+        {{form.password1}}
+        <label style="color:white">{{form.password2.label}}</label>
+        {{form.password2}}
+        <input style="margin-top:10px;" class="boton" type="submit" value="Crear">
+    </form>
+
+    <p>Ya tienes una cuenta? <a href="{% url 'login' %}">Ingresar</a></p>
+</div>
+{% endblock content %}
